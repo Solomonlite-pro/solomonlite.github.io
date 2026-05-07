@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solomonlite | Book Marketing Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0d0a;
+    --cream: #f5f0e8;
+    --gold: #b8963e;
+    --gold-light: #d4af6a;
+    --warm-white: #faf7f2;
+    --muted: #7a7060;
+    --border: rgba(184,150,62,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    animation: fadeDown 0.8s ease both;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.6rem 1.6rem; background: var(--ink); color: var(--cream);
+    text-decoration: none; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: linear-gradient(135deg, var(--cream) 0%, #ede5d5 100%);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; padding-right: 4rem; }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 2.5rem; height: 1px; background: var(--gold);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 300; line-height: 1.1;
+    letter-spacing: -0.01em;
+    animation: fadeUp 0.9s 0.35s ease both;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1rem; line-height: 1.75; color: var(--muted);
+    margin: 1.8rem 0 2.5rem; max-width: 480px;
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+  .hero-btns { display: flex; gap: 1rem; animation: fadeUp 0.9s 0.65s ease both; }
+  .btn-primary {
+    padding: 0.9rem 2.2rem; background: var(--ink); color: var(--cream);
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s;
+    border: 2px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+  .btn-outline {
+    padding: 0.9rem 2.2rem; background: transparent; color: var(--ink);
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: 2px solid var(--ink); transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+  .hero-card {
+    background: var(--ink); color: var(--cream);
+    padding: 3rem 2.5rem; width: 100%; max-width: 380px;
+    position: relative;
+  }
+  .hero-card::before {
+    content: ''; position: absolute; top: 0.7rem; left: 0.7rem;
+    right: -0.7rem; bottom: -0.7rem;
+    border: 1px solid var(--gold); z-index: -1;
+  }
+  .hero-card-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic; line-height: 1.5;
+    margin-bottom: 1.5rem; color: var(--gold-light);
+  }
+  .hero-card-name {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stats-row {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    animation: fadeUp 0.9s 0.8s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600; color: var(--gold); display: block;
+  }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 1rem 0; background: var(--cream);
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: marquee 20s linear infinite;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+  }
+  .marquee-track span { color: var(--gold); }
+
+  /* ── SECTION DEFAULTS ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--gold); }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 300; line-height: 1.2;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  /* ── TRUTH SECTION ── */
+  .truth { background: var(--ink); color: var(--cream); }
+  .truth h2 { color: var(--cream); }
+  .truth .section-label { color: var(--gold-light); }
+  .truth .section-label::before { background: var(--gold-light); }
+  .truth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+  .truth-body { font-size: 1rem; line-height: 1.85; color: rgba(245,240,232,0.7); }
+  .truth-body p { margin-bottom: 1.2rem; }
+  .truth-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .truth-list li {
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(184,150,62,0.3);
+    font-size: 0.9rem; line-height: 1.6;
+    color: rgba(245,240,232,0.75);
+    position: relative; padding-left: 3rem;
+  }
+  .truth-list li::before {
+    content: '—'; position: absolute; left: 1.2rem;
+    color: var(--gold); font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--warm-white); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3.5rem; background: var(--border); }
+  .service-card {
+    background: var(--warm-white); padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--border);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; margin-bottom: 0.8rem;
+  }
+  .service-desc { font-size: 0.88rem; line-height: 1.7; color: var(--muted); }
+  .service-tag {
+    display: inline-block; margin-top: 1.2rem;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+  }
+
+  /* ── PROCESS ── */
+  .process { background: var(--cream); }
+  .process-steps { margin-top: 3.5rem; display: flex; flex-direction: column; gap: 0; }
+  .process-step {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: var(--gold-light);
+    line-height: 1;
+  }
+  .step-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; margin-bottom: 0.5rem;
+  }
+  .step-content p { font-size: 0.9rem; line-height: 1.75; color: var(--muted); }
+
+  /* ── AUTHORS ── */
+  .authors { background: var(--warm-white); }
+  .authors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 3.5rem; }
+  .author-card {
+    border: 1px solid var(--border); padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .author-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .author-card-header { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; }
+  .author-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--ink); display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold);
+    flex-shrink: 0;
+  }
+  .author-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; }
+  .author-type { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+  .author-quote { font-size: 0.9rem; line-height: 1.75; color: var(--muted); font-style: italic; }
+  .author-tag {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; background: var(--cream); color: var(--gold);
+    border: 1px solid var(--border);
+  }
+  .stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 0.3rem; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-top: 3rem; }
+  .about-visual {
+    position: relative; display: flex; justify-content: center;
+  }
+  .about-box {
+    width: 100%; max-width: 340px; aspect-ratio: 3/4;
+    background: var(--ink); position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+  }
+  .about-box::after {
+    content: ''; position: absolute; top: 1rem; left: 1rem;
+    right: -1rem; bottom: -1rem;
+    border: 1px solid var(--gold); z-index: -1;
+  }
+  .about-box-inner {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+  }
+  .about-box-inner .big { font-size: 3rem; font-weight: 300; color: var(--gold-light); line-height: 1; }
+  .about-box-inner .label { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-top: 0.3rem; }
+  .about-box-inner .divider { width: 2rem; height: 1px; background: var(--gold); margin: 1.2rem 0; }
+  .about-text h2 { margin-bottom: 1.5rem; }
+  .about-body { font-size: 0.95rem; line-height: 1.85; color: var(--muted); }
+  .about-body p { margin-bottom: 1rem; }
+  .about-pillars { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+  .pillar { display: flex; gap: 1rem; align-items: flex-start; }
+  .pillar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 0.5rem; flex-shrink: 0; }
+  .pillar-text { font-size: 0.9rem; line-height: 1.6; }
+  .pillar-text strong { color: var(--ink); }
+
+  /* ── FAQ ── */
+  .faq { background: var(--warm-white); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; margin-top: 3.5rem; background: var(--border); }
+  .faq-item { background: var(--warm-white); padding: 2rem; }
+  .faq-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; margin-bottom: 0.8rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .faq-q::before { content: 'Q'; color: var(--gold); flex-shrink: 0; }
+  .faq-a { font-size: 0.88rem; line-height: 1.75; color: var(--muted); }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--ink); color: var(--cream);
+    text-align: center; padding: 8rem 4rem;
+  }
+  .cta-section h2 { color: var(--cream); margin-bottom: 1rem; }
+  .cta-section p { font-size: 1rem; color: rgba(245,240,232,0.6); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.75; }
+  .cta-email {
+    display: inline-block; margin-top: 1.5rem;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+  }
+  .cta-email a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(184,150,62,0.15);
+    padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center;
+    color: rgba(245,240,232,0.3); font-size: 0.75rem; letter-spacing: 0.08em;
+  }
+  footer a { color: rgba(245,240,232,0.3); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 2rem 3rem; }
+    .hero::before { display: none; }
+    .hero-text { padding-right: 0; }
+    .hero-visual { margin-top: 3rem; }
+    section { padding: 4rem 2rem; }
+    .truth-grid, .about-grid, .authors-grid, .faq-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Solomon<span>lite</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#authors">Authors</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="mailto:solomonlite@zohomail.com" class="nav-cta">Start Your Project</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Book Marketing Strategist</div>
+    <h1>Your Book<br>Deserves to Be<br><em>Discovered.</em></h1>
+    <p class="hero-sub">I help authors turn powerful manuscripts into visible, selling books — through strategy built from the ground up, executed with precision, and documented at every step.</p>
+    <div class="hero-btns">
+      <a href="mailto:solomonlite@zohomail.com" class="btn-primary">Start Your Project</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Documented</span></div>
+      <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Client Rating</span></div>
+      <div class="stat"><span class="stat-num">24h</span><span class="stat-label">Response Time</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-quote">"The strategy changed everything. My book finally found its readers."</div>
+      <div class="hero-card-name">— Author, Pre-Launch Campaign</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Book Launch Strategy</span> &nbsp;·&nbsp; Amazon Optimization &nbsp;·&nbsp; <span>Kickstarter Campaigns</span> &nbsp;·&nbsp; Author Branding &nbsp;·&nbsp; <span>ARC Management</span> &nbsp;·&nbsp; Visibility Campaigns &nbsp;·&nbsp; <span>Email List Building</span> &nbsp;·&nbsp; BookTok Strategy &nbsp;·&nbsp;
+    <span>Book Launch Strategy</span> &nbsp;·&nbsp; Amazon Optimization &nbsp;·&nbsp; <span>Kickstarter Campaigns</span> &nbsp;·&nbsp; Author Branding &nbsp;·&nbsp; <span>ARC Management</span> &nbsp;·&nbsp; Visibility Campaigns &nbsp;·&nbsp; <span>Email List Building</span> &nbsp;·&nbsp; BookTok Strategy &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- TRUTH -->
+<section class="truth">
+  <div class="section-label">The Reality</div>
+  <h2>A Great Book Without a Strategy<br>Is a Book <em>Nobody Finds.</em></h2>
+  <div class="truth-grid reveal">
+    <div class="truth-body">
+      <p>Every year, millions of books are published. The self-publishing revolution opened doors once permanently closed — and that is genuinely remarkable.</p>
+      <p>But that same revolution created one of the most competitive marketplaces in history. Publishing your book was step one. Marketing it strategically is the step that determines everything after.</p>
+      <p>Most authors are working incredibly hard — but without a system. Without a strategy. Without someone who knows how to build one.</p>
+      <p>That is where I come in.</p>
+    </div>
+    <ul class="truth-list">
+      <li>Posting on social media and waiting for something to happen.</li>
+      <li>Running ads without understanding the data behind them.</li>
+      <li>Relying on launch week and assuming momentum carries forward.</li>
+      <li>Changing direction every few weeks because nothing seems to work.</li>
+      <li>Investing money without a clear plan — and wondering why results don't follow.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What I Offer</div>
+  <h2>Strategic Book Marketing<br><em>Tailored to Your Book.</em></h2>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Kickstarter Campaign Strategy</div>
+      <div class="service-desc">For authors launching on Kickstarter. I help you build backer momentum, optimize your campaign page, and drive targeted visibility before and during your campaign window.</div>
+      <span class="service-tag">Pre-Launch Specialist</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Strategic Book Launch Architecture</div>
+      <div class="service-desc">A book launch is not an event — it's a system. I build pre-launch infrastructure, algorithm signals, review strategy, and post-launch momentum into a single coherent plan.</div>
+      <span class="service-tag">Launch Systems</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Amazon Optimization & Advertising</div>
+      <div class="service-desc">Keyword strategy, category placement, listing optimization, and ad campaign management — everything needed to make Amazon's algorithm work for your book, not against it.</div>
+      <span class="service-tag">Algorithm Strategy</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">Author Brand Positioning</div>
+      <div class="service-desc">Readers don't just buy books — they follow authors. I help you define your voice, clarify your positioning, and build a presence that readers recognize and trust.</div>
+      <span class="service-tag">Brand Identity</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-title">ARC & Review Management</div>
+      <div class="service-desc">Building your advance reader network, coordinating review campaigns, and ensuring your launch day is supported by the social proof that drives reader confidence.</div>
+      <span class="service-tag">Social Proof</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-title">Backlist Visibility Campaigns</div>
+      <div class="service-desc">A book that has lost momentum is not a failed book. It needs a strategic reintroduction. I rebuild visibility, refresh positioning, and find new audiences for your existing titles.</div>
+      <span class="service-tag">Resurgence Strategy</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label">How It Works</div>
+  <h2>Structured. Documented.<br><em>Accountable at Every Step.</em></h2>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>Strategic Inquiry & Discovery</h3>
+        <p>Every project begins with a detailed inquiry — your book, genre, goals, current situation, and publishing history. Nothing is assumed. Everything is understood before strategy begins.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h3>Deep Research & Competitive Analysis</h3>
+        <p>Comprehensive research into your book's competitive landscape — genre trends, keyword mapping, audience behavior, and positioning gaps. Strategy built on data, not assumptions.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h3>Custom Strategy Development</h3>
+        <p>A fully customized marketing strategy built specifically for your book — delivered in writing with a clear overview, defined deliverables, campaign structure, and timeline. No templates.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h3>Precision Execution</h3>
+        <p>Strategy becomes action. Campaigns are built to specification, targeting is calibrated, listings are optimized, and performance is monitored continuously. Nothing is left to chance.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <h3>Reporting, Documentation & Refinement</h3>
+        <p>Detailed performance reports at every milestone — campaign data, strategic analysis, optimization decisions, and progress tracking. Your entire project history is documented and accessible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORS -->
+<section class="authors" id="authors">
+  <div class="section-label">Featured Authors</div>
+  <h2>Authors Who Trusted the Strategy<br><em>And Experienced the Results.</em></h2>
+  <div class="authors-grid reveal">
+    <div class="author-card">
+      <div class="author-card-header">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="author-name">Ashley Jade</div>
+          <div class="author-type">Bestselling Romance Author</div>
+        </div>
+      </div>
+      <div class="author-quote">"The strategic approach to Amazon optimization and targeted advertising brought my book in front of readers I never would have reached on my own. Every step was documented, every decision was explained."</div>
+      <span class="author-tag">Amazon Ads & Visibility</span>
+    </div>
+    <div class="author-card">
+      <div class="author-card-header">
+        <div class="author-avatar">G</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="author-name">Gabe Poirot</div>
+          <div class="author-type">Author & Creative Writer</div>
+        </div>
+      </div>
+      <div class="author-quote">"I came after months of struggling with almost zero visibility. Within weeks of implementing the strategic plan, my book started appearing in search results where it never had before."</div>
+      <span class="author-tag">Visibility Campaign</span>
+    </div>
+    <div class="author-card">
+      <div class="author-card-header">
+        <div class="author-avatar">E</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="author-name">Elise Hart Kipness</div>
+          <div class="author-type">Published Author</div>
+        </div>
+      </div>
+      <div class="author-quote">"Professional, strategic, and incredibly thorough. From the initial evaluation through to the final report, every single step was documented and communicated clearly. Outstanding work."</div>
+      <span class="author-tag">Brand Positioning & Strategy</span>
+    </div>
+    <div class="author-card" style="border-style: dashed; display: flex; align-items: center; justify-content: center; text-align: center; padding: 3rem 2rem;">
+      <div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 0.8rem;">Your name belongs here.</div>
+        <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem;">Your book has readers waiting for it.</div>
+        <a href="mailto:solomonlite@zohomail.com" class="btn-primary" style="font-size: 0.75rem;">Start Your Project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-box">
+        <div class="about-box-inner">
+          <div class="big">100%</div>
+          <div class="label">Author Focused</div>
+          <div class="divider"></div>
+          <div class="big" style="font-size:2rem;">Every Book.<br>A Unique Strategy.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">About</div>
+      <h2>Built to Close the Gap Between <em>Great Books</em> and the Readers Who Need Them.</h2>
+      <div class="about-body">
+        <p>There is a gap in the publishing world between writing a great book and getting it to the readers who need it. I built this service to close that gap — permanently.</p>
+        <p>Most authors didn't become writers to become marketers. They became writers because they had something to say, to teach, to share. And yet in today's marketplace, marketing expertise is the difference between a book that reaches its readers and one that disappears into the noise.</p>
+        <p>I stand between the author and the overwhelming complexity of book marketing — and handle it with the expertise, structure, and accountability authors deserve.</p>
+      </div>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-dot"></div>
+          <div class="pillar-text"><strong>Every book deserves a specific strategy.</strong> No templates. No recycled approaches. Deep research is the only foundation.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot"></div>
+          <div class="pillar-text"><strong>Documentation is professional integrity.</strong> Every strategy is written. Every result is reported honestly.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot"></div>
+          <div class="pillar-text"><strong>Results are the only standard.</strong> Is your book growing? Is it reaching more readers? That is the only language that matters.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-label">FAQ</div>
+  <h2>Your Questions,<br>Answered <em>With Transparency.</em></h2>
+  <div class="faq-grid reveal">
+    <div class="faq-item">
+      <div class="faq-q">How do I get started?</div>
+      <div class="faq-a">Send a detailed inquiry to solomonlite@zohomail.com including your book details, current situation, and goals. You'll receive a personalized response within 24–48 business hours.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you work with Kickstarter authors?</div>
+      <div class="faq-a">Absolutely — Kickstarter pre-launch campaigns are a core specialty. I help authors build backer momentum, optimize their campaign page, and drive visibility during the critical launch window.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can you guarantee bestseller status?</div>
+      <div class="faq-a">No ethical marketer can guarantee specific numbers. What I guarantee is strategic excellence, deeply researched campaigns, continuous optimization, and full accountability at every step.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What genres do you work with?</div>
+      <div class="faq-a">Fiction and nonfiction across romance, fantasy, thriller, mystery, literary fiction, self-help, business, memoir, Christian, and more. Every strategy is rooted in your genre's specific landscape.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">My book is already published and sales have slowed. Can you help?</div>
+      <div class="faq-a">Absolutely. A book that has lost momentum is not a failed book — it needs strategic reintroduction. Refreshed positioning, updated keywords, and visibility campaigns can reach new readers.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How will I know what's happening with my project?</div>
+      <div class="faq-a">Every project includes scheduled performance reports via email — campaign data, strategic analysis, optimization decisions, and progress tracking. You will never wonder what's happening.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label" style="justify-content: center; color: var(--gold-light);">
+    <span style="display:block; width:2rem; height:1px; background:var(--gold-light);"></span>
+    Get Started
+  </div>
+  <h2>Your Book Has Readers<br><em>Waiting for It.</em></h2>
+  <p>You've already done the hardest thing — you wrote the book. Now it's time to ensure the readers who need your story, your knowledge, your message — actually find it.</p>
+  <a href="mailto:solomonlite@zohomail.com" class="btn-primary" style="font-size: 0.85rem; padding: 1rem 2.8rem;">Begin Your Project</a>
+  <div class="cta-email">Or email directly: <a href="mailto:solomonlite@zohomail.com">solomonlite@zohomail.com</a></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 Solomonlite. All Rights Reserved.</div>
+  <div>Book Marketing Strategist · Author Growth Consulting · Strategic Launch Architecture</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
